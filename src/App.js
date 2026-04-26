@@ -202,6 +202,17 @@ export default function App() {
           <div style={s.progressBar}>
             <div style={{ ...s.progressFill, width: `${(semanaActual/19)*100}%` }} />
           </div>
+          <button
+            style={s.btnReset}
+            onClick={() => {
+              if (window.confirm("⚠️ ¿Seguro que quieres borrar TODOS los datos? Esta acción no se puede deshacer.")) {
+                ["pn_temas","pn_diario","pn_tests","pn_flash","pn_sim"].forEach(k => localStorage.removeItem(k));
+                window.location.reload();
+              }
+            }}
+          >
+            🗑 Reiniciar datos
+          </button>
         </div>
       </nav>
 
@@ -1112,6 +1123,7 @@ const s = {
   miniFill: { height: "100%", borderRadius: 2, transition: "width 0.4s" },
   flashReview: { background: "#13182e", border: "2px solid #6b7fe8", borderRadius: 12, padding: 24, marginBottom: 16, cursor: "pointer", textAlign: "center" },
   flashCard: { background: "#13182e", borderRadius: 8, padding: 14, border: "1px solid #1e223a" },
+  btnReset: { marginTop: 12, width: "100%", padding: "8px 0", background: "transparent", border: "1px solid #e0505044", borderRadius: 6, color: "#e05050", cursor: "pointer", fontSize: 11, fontFamily: "inherit", letterSpacing: 0.5 },
 };
 
 const css = `
